@@ -30,7 +30,8 @@
   position: relative;
   z-index: 50;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.6rem;
   align-items: center;
   min-height: 8.4rem;
   color: var(--color-dark);
@@ -55,7 +56,14 @@
 
 .logo svg {
   width: auto;
-  height: 2.6rem;
+  height: 1.8rem;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .logo svg {
+    height: 2.2rem;
+  }
 }
 
 .nav {
@@ -73,7 +81,7 @@
 .navList {
   display: flex;
   align-items: center;
-  gap: 4rem;
+  gap: clamp(2rem, 2.1vw, 4rem);
 }
 
 .actions {

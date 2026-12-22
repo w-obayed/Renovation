@@ -8,6 +8,7 @@
   position: relative;
   z-index: 0; /* own stacking context: the following section (z-index 1) slides over the pinned stage */
   height: 500vh;
+  overflow-x: clip;
   /* slide the sky up behind the sticky header (the header floats over the hero) */
   margin-top: calc(var(--header-height) * -1);
   /* the next section starts under the last pinned screen, exactly where the white
@@ -42,7 +43,13 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.16) 76%, rgba(255, 255, 255, 0.36) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(244, 246, 248, 0.92) 0%,
+    rgba(244, 246, 248, 0.86) 62%,
+    rgba(255, 255, 255, 0.72) 85%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
 }
 
 /* 2 ── the building ────────────────────────────────────────────────────────── */
@@ -236,7 +243,7 @@
 }
 
 .text :global(.em) {
-  color: var(--color-text-50);
+  color: rgba(21, 23, 23, 0.72);
 }
 
 .actions {

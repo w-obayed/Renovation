@@ -47,8 +47,8 @@ export function LatestPosts({ data }: { data: PostsContent }) {
         </div>
 
         <ul className={styles.items} ref={itemsRef}>
-          {data.items.map((post) => (
-            <li className={styles.item} data-reveal key={post.href}>
+          {data.items.map((post, i) => (
+            <li className={styles.item} data-reveal key={`${post.title}-${i}`}>
               <PostEntry post={post} />
             </li>
           ))}
